@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Submit Your Story | Something in the Treeline</title>
+<meta name="description" content="Share the true experience you still can't explain with Something in the Treeline.">
+<style>
+:root{color-scheme:dark;--bg:#0d1210;--panel:#17201b;--text:#eee9df;--muted:#b6b9af;--accent:#d6a76c;--border:#39453b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#26372b 0%,#0d1210 55%);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--accent)}header,main,footer{max-width:780px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:1px solid var(--border)}.brand{font-size:.82rem;letter-spacing:.17em;text-transform:uppercase;text-decoration:none;color:var(--text)}.back{font-size:.9rem}.eyebrow{color:var(--accent);letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;margin-top:45px}h1{font:normal clamp(2.6rem,8vw,4.6rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:16px 0}h2{font:normal 1.7rem Georgia,serif}.intro{font-size:1.13rem;color:#d4d6cb;max-width:650px}.note{border-left:2px solid var(--accent);padding:4px 0 4px 18px;color:var(--muted);margin:32px 0}form{background:rgba(23,32,27,.9);border:1px solid var(--border);border-radius:12px;padding:clamp(20px,5vw,42px);margin:35px 0}label,legend{display:block;font-weight:650;margin:22px 0 7px}input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;padding:13px 14px;background:#101712;border:1px solid #576258;border-radius:6px;color:var(--text);font:inherit}textarea{min-height:260px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:2px}.help{font-size:.86rem;color:var(--muted);margin:3px 0 8px}fieldset{border:0;padding:0;margin:24px 0}.choice{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-weight:400}.choice input{margin-top:6px;accent-color:var(--accent)}button{background:var(--accent);color:#181b15;border:0;border-radius:6px;padding:15px 22px;font-weight:750;font-size:1rem;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.status{color:#f1cda2;font-weight:600}footer{color:var(--muted);font-size:.84rem;text-align:center;padding-bottom:50px}.hidden{position:absolute;left:-9999px}@media(max-width:520px){header{align-items:flex-start;flex-direction:column}.eyebrow{margin-top:20px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">Something in the Treeline</a><a class="back" href="/">← Back to the campfire</a></header>
+<main>
+<p class="eyebrow">Your story belongs around the fire</p>
+<h1>Some stories never leave you.</h1>
+<p class="intro">Maybe it happened in the woods. Maybe it happened in your own home. Maybe it was a stranger you still think about years later.</p>
+<p class="intro">Whatever happened, we're listening. Pull up a chair. Tell us your story.</p>
+<div class="note">Share a true experience in your own words. You don't need to make it scarier than it was. Please avoid sharing private addresses, phone numbers, or identifying details about other people.</div>
+<form id="storyForm" action="https://formspree.io/f/meakrqje" method="POST">
+<h2>Tell us what happened</h2>
+<label for="name">Your name or nickname</label><input id="name" name="name" autocomplete="name" maxlength="100" required>
+<label for="email">Your email address</label><p class="help">Used privately if we need to follow up. It won't be read on the podcast.</p><input id="email" name="email" type="email" autocomplete="email" required>
+<label for="category">What kind of experience was it?</label><select id="category" name="category" required><option value="">Choose a category</option><option>Something in the woods</option><option>A terrifying stranger encounter</option><option>Something unexplained</option><option>A close call or narrow escape</option><option>Something I still can't forget</option><option>The Unclassifiable</option></select>
+<label for="title">Give your story a title</label><input id="title" name="story_title" maxlength="150" placeholder="The night I heard something outside" required>
+<label for="story">Your story</label><p class="help">Start wherever the story begins. Written stories only, please.</p><textarea id="story" name="story" minlength="30" placeholder="It started on a night I'll never forget..." required></textarea>
+<label class="choice"><input type="checkbox" name="anonymous" value="yes">Please keep my name anonymous if my story is featured.</label>
+<fieldset><legend>May we feature your story on the podcast?</legend><label class="choice"><input type="radio" name="permission" value="permission_granted" required>Yes, you may edit for clarity and narrate my story, without changing the essential facts.</label><label class="choice"><input type="radio" name="permission" value="contact_first">Contact me to request permission first.</label><label class="choice"><input type="radio" name="permission" value="not_granted">Not at this time. I'm sharing privately.</label></fieldset>
+<label class="choice"><input type="checkbox" name="acknowledgement" value="yes" required>I confirm this is my experience to share, and I understand that submitting does not guarantee it will be featured.</label>
+<input class="hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="help">After sending, Formspree will display a submission response. Please test the form before sharing it publicly.</p>
+<button type="submit">Send my story</button>
+</form>
+<p class="help">We respect your trust. Submissions are reviewed privately. If you select “contact first” or “not at this time,” your story will not be featured without further permission.</p>
+</main><footer>Something in the Treeline · True stories. Lingering chills. © 2026</footer>
+</body></html>
