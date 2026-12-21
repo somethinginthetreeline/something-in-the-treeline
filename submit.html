@@ -22,8 +22,8 @@
 <div class="note">Share a true experience in your own words. You don't need to make it scarier than it was. Please avoid sharing private addresses, phone numbers, or identifying details about other people.</div>
 <form id="storyForm" action="https://formspree.io/f/meakrqje" method="POST">
 <h2>Tell us what happened</h2>
-<label for="name">Your name or nickname</label><input id="name" name="name" autocomplete="name" maxlength="100" required>
-<label for="email">Your email address</label><p class="help">Used privately if we need to follow up. It won't be read on the podcast.</p><input id="email" name="email" type="email" autocomplete="email" required>
+<fieldset><legend>Who is submitting this story?</legend><p class="help">You must be 18 or older to submit. A parent or legal guardian may submit for a storyteller aged 13–17. Please do not submit directly if you are under 18.</p><label class="choice"><input type="radio" name="submitter_role" value="adult_storyteller" required>I am 18 or older and am submitting my own story.</label><label class="choice"><input type="radio" name="submitter_role" value="parent_guardian" required>I am the parent or legal guardian of a storyteller aged 13–17, and I am submitting on their behalf.</label></fieldset><div id="guardianDetails" hidden><label for="youngStoryteller">Storyteller's preferred first name or nickname (optional)</label><input id="youngStoryteller" name="young_storyteller_name" maxlength="100" placeholder="No full legal name needed"><label class="choice"><input type="checkbox" id="guardianConsent" name="guardian_consent" value="yes">I confirm that I am the storyteller's parent or legal guardian, have discussed this submission with them, and authorize the selected use of their story.</label></div><label for="name">Your full name (submitting adult)</label><input id="name" name="name" autocomplete="name" maxlength="100" required>
+<label for="email">Your email address</label><p class="help">Used privately to contact the submitting adult if we need to follow up. It won't be read on the podcast.</p><input id="email" name="email" type="email" autocomplete="email" required>
 <div class="location"><h2>Where Are You From?</h2><p class="help">We'd love to know where our storytellers are joining us from. All location fields are optional. Please don't include your street address.</p>
 <label for="country">Country (optional)</label><select id="country" name="country"><option value="">Select a country</option><option>United States</option><option>Canada</option><option>United Kingdom</option><option>Australia</option><option>New Zealand</option><option>Ireland</option><option value="Other">Other country (specify below)</option><option value="Prefer not to say">Prefer not to say</option></select>
 <label for="otherCountry">Other country (if applicable)</label><input id="otherCountry" name="other_country" maxlength="100" autocomplete="off" placeholder="Your country">
@@ -43,9 +43,9 @@
 <label class="choice"><input type="radio" name="location_permission" value="location_allowed" required>I give Something in the Treeline permission to mention the location I provided if my story is featured.</label>
 <label class="choice"><input type="radio" name="location_permission" value="location_private" required>Please do not share my location if my story is featured.</label>
 </fieldset>
-<fieldset><legend>May we feature your story on the podcast?</legend><label class="choice"><input type="radio" name="permission" value="permission_granted" required>Yes, you may edit for clarity and narrate my story, without changing the essential facts.</label><label class="choice"><input type="radio" name="permission" value="contact_first">Contact me to request permission first.</label><label class="choice"><input type="radio" name="permission" value="not_granted">Not at this time. I'm sharing privately.</label></fieldset>
-<div class="agreement-panel"><strong>Story Submission &amp; Usage Agreement</strong><p class="help">Before sending your story, please read our <a href="story-agreement.html" target="_blank" rel="noopener">Story Submission &amp; Usage Agreement (opens in a new tab)</a>. Your choice above about whether we may feature your story still controls publication.</p><label class="choice"><input type="checkbox" name="usage_agreement_accepted" value="yes" required> I have read and agree to the Story Submission &amp; Usage Agreement.</label><input type="hidden" name="usage_agreement_version" value="2026-12-20-v1-draft"><input type="hidden" name="usage_agreement_accepted_at" id="agreementAcceptedAt"></div>
-  <label class="choice"><input type="checkbox" name="acknowledgement" value="yes" required>I confirm this is my experience to share, and I understand that submitting does not guarantee it will be featured.</label>
+<fieldset><legend>May we feature your story on the podcast?</legend><label class="choice"><input type="radio" name="permission" value="permission_granted" required>Yes, you may edit for clarity and narrate my story, without changing the essential facts.</label><label class="choice"><input type="radio" name="permission" value="contact_first">Contact me to request additional written permission before publication.</label><label class="choice"><input type="radio" name="permission" value="not_granted">Not at this time. I'm sharing privately.</label></fieldset>
+<div class="agreement-panel"><strong>Story Submission &amp; Usage Agreement</strong><p class="help">Before sending your story, please read our <a href="story-agreement.html" target="_blank" rel="noopener">Story Submission &amp; Usage Agreement (opens in a new tab)</a>. Your choice above about whether we may feature your story still controls publication.</p><label class="choice"><input type="checkbox" name="usage_agreement_accepted" value="yes" required> I have read and agree to the Story Submission &amp; Usage Agreement.</label><input type="hidden" name="usage_agreement_version" value="2026-12-21-v2"><input type="hidden" name="usage_agreement_accepted_at" id="agreementAcceptedAt"></div>
+  <label class="choice"><input type="checkbox" name="acknowledgement" value="yes" required>I confirm I have the right and authority to submit this story, and I understand that submitting does not guarantee it will be featured.</label>
 <input class="hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="status" id="formStatus" role="status" aria-live="polite" hidden></p>
 <button type="submit" id="sendButton">Send my story</button>
@@ -58,6 +58,17 @@
   const form=document.getElementById('storyForm');
   const status=document.getElementById('formStatus');
   const button=document.getElementById('sendButton');
+    const guardianDetails=document.getElementById('guardianDetails');
+    const guardianConsent=document.getElementById('guardianConsent');
+    const roleOptions=form.querySelectorAll('input[name="submitter_role"]');
+    function updateRole(){
+      const guardian=form.querySelector('input[name="submitter_role"]:checked')?.value==='parent_guardian';
+      guardianDetails.hidden=!guardian;
+      guardianConsent.required=guardian;
+      if(!guardian)guardianConsent.checked=false;
+    }
+    roleOptions.forEach(option=>option.addEventListener('change',updateRole));
+    updateRole();
   form.addEventListener('submit',async function(event){
     event.preventDefault();
     if(!form.reportValidity())return;
