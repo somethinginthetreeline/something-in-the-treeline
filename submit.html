@@ -21,7 +21,7 @@
 <p class="intro">Whatever happened, we're listening. Pull up a chair. Tell us your story.</p>
 <div class="note">Share a true experience in your own words. You don't need to make it scarier than it was. Please avoid sharing private addresses, phone numbers, or identifying details about other people.</div>
 <form id="storyForm" action="https://formspree.io/f/meakrqje" method="POST">
-<h2>Tell us what happened</h2>
+<h2>About You</h2>
 <label class="choice"><input type="checkbox" name="age_18_or_older" value="yes" required>I confirm that I am at least 18 years old.</label>
 <label for="name">Your name or nickname</label><p class="help">You may use your first name, full name, or a nickname. Your name will only be shared publicly if you give us permission below.</p><input id="name" name="name" autocomplete="name" maxlength="100" required>
 <label for="email">Your email address</label><p class="help">Used privately to contact you if we need to follow up. It won't be read on the podcast.</p><input id="email" name="email" type="email" autocomplete="email" required>
@@ -31,6 +31,7 @@
 <label for="region">State / Province / Region (optional)</label><input id="region" name="region" maxlength="100" autocomplete="address-level1" placeholder="e.g., Montana">
 <label for="city">City / Town (optional)</label><input id="city" name="city" maxlength="100" autocomplete="address-level2" placeholder="e.g., your hometown">
 </div>
+<div class="location"><h2>Tell Us What Happened</h2><p class="help">Now for the story that brought you here.</p></div>
 <label for="category">What kind of experience was it?</label><select id="category" name="category" required><option value="">Choose a category</option><option>Something in the woods</option><option>A terrifying stranger encounter</option><option>Something unexplained</option><option>A close call or narrow escape</option><option>Something I still can't forget</option><option>The Unclassifiable</option></select>
 <label for="title">Give your story a title</label><input id="title" name="story_title" maxlength="150" placeholder="The night I heard something outside" required>
 <label for="story">Your story</label><p class="help">Start wherever the story begins. Written stories only, please.</p><textarea id="story" name="story" minlength="30" placeholder="It started on a night I'll never forget..." required></textarea>
