@@ -28,7 +28,7 @@ body.submission-complete{background:#0d1210;min-height:100vh}
 </div>
 <form id="storyForm" action="https://formspree.io/f/meakrqje" method="POST">
 <h2>About You</h2>
-<label class="choice"><input type="checkbox" name="age_18_or_older" value="yes" required>I confirm that I am at least 18 years old.</label>
+
 <label for="name">Your name or nickname</label><p class="help">You may use your first name, full name, or a nickname. Your name will only be shared publicly if you give us permission below.</p><input id="name" name="name" autocomplete="name" maxlength="100" required>
 <label for="email">Your email address</label><p class="help">Used privately to contact you if we need to follow up. It won't be read on the podcast.</p><input id="email" name="email" type="email" autocomplete="email" required>
 <div class="location"><h2>Where Are You From?</h2><p class="help">We'd love to know where our storytellers are joining us from. All location fields are optional. Please don't include your street address.</p>
@@ -53,7 +53,7 @@ body.submission-complete{background:#0d1210;min-height:100vh}
 </fieldset>
 <fieldset><legend>May we feature your story on the podcast?</legend><label class="choice"><input type="radio" name="permission" value="permission_granted" required>Yes, you may edit for clarity and narrate my story, without changing the essential facts.</label><label class="choice"><input type="radio" name="permission" value="contact_first">Contact me to request additional written permission before publication.</label><label class="choice"><input type="radio" name="permission" value="not_granted">Not at this time. I'm sharing privately.</label></fieldset>
 <div class="agreement-panel"><strong>Story Submission &amp; Usage Agreement</strong><p class="help">Before sending your story, please read our <button type="button" class="agreement-link" id="openAgreement" aria-haspopup="dialog">Story Submission &amp; Usage Agreement</button>. Your choice above about whether we may feature your story still controls publication.</p><label class="choice"><input type="checkbox" name="usage_agreement_accepted" value="yes" required> I have read and agree to the Story Submission &amp; Usage Agreement.</label><input type="hidden" name="usage_agreement_version" value="2026-12-21-v4"><input type="hidden" name="usage_agreement_accepted_at" id="agreementAcceptedAt"></div>
-  <label class="choice"><input type="checkbox" name="acknowledgement" value="yes" required>I confirm I have the right and authority to submit this story, and I understand that submitting does not guarantee it will be featured.</label>
+  <label class="choice"><input type="checkbox" name="age_18_or_older" value="yes" required>I confirm I am at least 18 years old and have the right and authority to submit this story, and I understand that submitting does not guarantee it will be featured.</label>
 <input class="hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="status" id="formStatus" role="status" aria-live="polite" hidden></p>
 <button type="submit" id="sendButton">Send my story</button>
